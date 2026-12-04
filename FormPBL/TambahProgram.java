@@ -1,5 +1,5 @@
 
-package id.ac.polinema.FormPBL;
+package FormPBL;
 
 import javax.swing.JFrame;
 import javax.swing.JButton;
