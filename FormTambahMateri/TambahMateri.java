@@ -44,8 +44,8 @@ public class TambahMateri {
         lblKategori.setBounds(30, 175, 180, 25);
         frame.add(lblKategori);
 
-        JLabel lblDeskripsi = new JLabel("Deskripsi & Instruksi Pengerjaan Siswa");
-        lblDeskripsi.setBounds(30, 215, 300, 25);
+        JLabel lblDeskripsi = new JLabel("Deskripsi Materi");
+        lblDeskripsi.setBounds(30, 215, 250, 25);
         frame.add(lblDeskripsi);
 
         // 3. Komponen input
@@ -53,19 +53,29 @@ public class TambahMateri {
         txtJudulMateri.setBounds(230, 55, 550, 25);
         frame.add(txtJudulMateri);
 
-        JTextField txtProgram = new JTextField();
-        txtProgram.setBounds(230, 95, 550, 25);
-        frame.add(txtProgram);
+        // Dropdown Program Sasaran 
+        String[] daftarProgram = {
+            "Web Development",
+            "Desktop Development",
+            "Game Development"
+        };
+        JComboBox<String> cmbProgram = new JComboBox<>(daftarProgram);
+        cmbProgram.setBounds(230, 95, 550, 25);
+        frame.add(cmbProgram);
 
+        // Input durasi khusus Menit (tanpa dropdown Jam/Menit)
         JTextField txtDurasi = new JTextField();
-        txtDurasi.setBounds(230, 135, 550, 25);
+        txtDurasi.setBounds(230, 135, 120, 25);
         frame.add(txtDurasi);
+
+        JLabel lblSatuanMenit = new JLabel("Menit");
+        lblSatuanMenit.setBounds(360, 135, 60, 25);
+        frame.add(lblSatuanMenit);
 
         String[] daftarKategori = {
             "Pemrograman Web & API",
             "UI/UX Design & Prototype",
-            "Logika & Algoritma",
-            "Pitch Deck & Bisnis"
+            "Logika & Algoritma"
         };
         JComboBox<String> cmbKategori = new JComboBox<>(daftarKategori);
         cmbKategori.setBounds(230, 175, 550, 25);
@@ -124,19 +134,34 @@ public class TambahMateri {
         // 6. Event Create: menambahkan materi
         btnCreate.addActionListener(e -> {
             String judul = txtJudulMateri.getText().trim();
-            String program = txtProgram.getText().trim();
-            String durasi = txtDurasi.getText().trim();
+            String program = cmbProgram.getSelectedItem().toString();
+            String durasiInput = txtDurasi.getText().trim();
             String kategori = cmbKategori.getSelectedItem().toString();
             String deskripsi = txtDeskripsi.getText().trim();
 
-            if (judul.isEmpty() || program.isEmpty() || durasi.isEmpty() || deskripsi.isEmpty()) {
+            if (judul.isEmpty() || durasiInput.isEmpty() || deskripsi.isEmpty()) {
                 JOptionPane.showMessageDialog(frame, "Semua data materi harus diisi!");
                 return;
             }
 
-            model.addRow(new Object[]{judul, program, durasi, kategori, deskripsi});
+            // Validasi agar durasi berupa angka menit yang valid
+            int menit;
+            try {
+                menit = Integer.parseInt(durasiInput);
+                if (menit <= 0) {
+                    JOptionPane.showMessageDialog(frame, "Durasi belajar harus lebih dari 0 menit!");
+                    return;
+                }
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(frame, "Estimasi durasi harus diisi angka (dalam menit)!");
+                return;
+            }
+
+            String durasiFormat = menit + " Menit";
+
+            model.addRow(new Object[]{judul, program, durasiFormat, kategori, deskripsi});
             txtJudulMateri.setText("");
-            txtProgram.setText("");
+            cmbProgram.setSelectedIndex(0);
             txtDurasi.setText("");
             cmbKategori.setSelectedIndex(0);
             txtDeskripsi.setText("");
@@ -151,8 +176,12 @@ public class TambahMateri {
             if (row != -1) {
                 selectedRow = row;
                 txtJudulMateri.setText(model.getValueAt(row, 0).toString());
-                txtProgram.setText(model.getValueAt(row, 1).toString());
-                txtDurasi.setText(model.getValueAt(row, 2).toString());
+                cmbProgram.setSelectedItem(model.getValueAt(row, 1).toString());
+
+                // Menghapus teks " Menit" agar kembali menjadi angka murni di text field
+                String durasiTabel = model.getValueAt(row, 2).toString().replace(" Menit", "");
+                txtDurasi.setText(durasiTabel);
+
                 cmbKategori.setSelectedItem(model.getValueAt(row, 3).toString());
                 txtDeskripsi.setText(model.getValueAt(row, 4).toString());
 
@@ -168,23 +197,37 @@ public class TambahMateri {
         btnUpdate.addActionListener(e -> {
             if (selectedRow != -1) {
                 String judul = txtJudulMateri.getText().trim();
-                String program = txtProgram.getText().trim();
-                String durasi = txtDurasi.getText().trim();
+                String program = cmbProgram.getSelectedItem().toString();
+                String durasiInput = txtDurasi.getText().trim();
                 String kategori = cmbKategori.getSelectedItem().toString();
                 String deskripsi = txtDeskripsi.getText().trim();
 
-                if (judul.isEmpty() || program.isEmpty() || durasi.isEmpty() || deskripsi.isEmpty()) {
+                if (judul.isEmpty() || durasiInput.isEmpty() || deskripsi.isEmpty()) {
                     JOptionPane.showMessageDialog(frame, "Semua data materi harus diisi!");
                     return;
                 }
 
+                int menit;
+                try {
+                    menit = Integer.parseInt(durasiInput);
+                    if (menit <= 0) {
+                        JOptionPane.showMessageDialog(frame, "Durasi belajar harus lebih dari 0 menit!");
+                        return;
+                    }
+                } catch (NumberFormatException ex) {
+                    JOptionPane.showMessageDialog(frame, "Estimasi durasi harus diisi angka (dalam menit)!");
+                    return;
+                }
+
+                String durasiFormat = menit + " Menit";
+
                 model.setValueAt(judul, selectedRow, 0);
                 model.setValueAt(program, selectedRow, 1);
-                model.setValueAt(durasi, selectedRow, 2);
+                model.setValueAt(durasiFormat, selectedRow, 2);
                 model.setValueAt(kategori, selectedRow, 3);
                 model.setValueAt(deskripsi, selectedRow, 4);
 
-                resetForm(txtJudulMateri, txtProgram, txtDurasi, cmbKategori,
+                resetForm(txtJudulMateri, cmbProgram, txtDurasi, cmbKategori,
                           txtDeskripsi, btnCreate, btnUpdate, btnDelete);
 
                 JOptionPane.showMessageDialog(frame, "Materi berhasil diperbarui!");
@@ -201,7 +244,7 @@ public class TambahMateri {
 
                 if (konfirmasi == JOptionPane.YES_OPTION) {
                     model.removeRow(selectedRow);
-                    resetForm(txtJudulMateri, txtProgram, txtDurasi, cmbKategori,
+                    resetForm(txtJudulMateri, cmbProgram, txtDurasi, cmbKategori,
                               txtDeskripsi, btnCreate, btnUpdate, btnDelete);
                 }
             }
@@ -232,12 +275,12 @@ public class TambahMateri {
 
     // Method untuk mengosongkan form setelah Update atau Delete
     private static void resetForm(
-        JTextField txtJudulMateri, JTextField txtProgram, JTextField txtDurasi,
+        JTextField txtJudulMateri, JComboBox<String> cmbProgram, JTextField txtDurasi,
         JComboBox<String> cmbKategori, JTextArea txtDeskripsi,
         JButton btnCreate, JButton btnUpdate, JButton btnDelete
     ) {
         txtJudulMateri.setText("");
-        txtProgram.setText("");
+        cmbProgram.setSelectedIndex(0);
         txtDurasi.setText("");
         cmbKategori.setSelectedIndex(0);
         txtDeskripsi.setText("");
