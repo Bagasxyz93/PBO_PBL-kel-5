@@ -1,9 +1,4 @@
-<<<<<<< HEAD:FormPBL/TambahProgram.java
-
-package FormPBL;
-=======
 package FormTambahProgram;
->>>>>>> main:FormTambahProgram/TambahProgram.java
 
 import javax.swing.JFrame;
 import javax.swing.JButton;
