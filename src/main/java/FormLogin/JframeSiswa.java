@@ -12,7 +12,7 @@ import java.awt.Font;
 
 public class JframeSiswa {
 
-    public static void tampilForm(String nisn, String nama, String program) {
+    public static void tampilForm(int pesertaId, String nisn, String nama, String program) {
 
         JFrame frame = new JFrame("Dashboard Siswa");
         frame.setSize(850, 550);
@@ -50,7 +50,7 @@ public class JframeSiswa {
         sidebar.add(menu);
 
         String[] daftarMenu = {
-            "Dashboard", "Daily Report", "Pengajuan Izin", "Menu 3"
+            "Dashboard", "Daily Report", "Pengajuan Izin"
         };
 
         int posisiY = 165;
@@ -76,7 +76,7 @@ public class JframeSiswa {
             if (namaMenu.equals("Daily Report")) {
                 tombol.addActionListener(e -> {
                     frame.dispose();
-                    TambahDailyReport.tampilForm();
+                    TambahDailyReport.tampilForm(pesertaId, nisn, nama, program);
                 });
             }
 

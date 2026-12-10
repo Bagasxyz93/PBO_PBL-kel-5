@@ -2,7 +2,7 @@
 package FormTambahProgram;
 
 public class TambahProgram {
-    public static void tampilForm() {
+    public static void tampilForm(String nama) {
         // Membuat JFrame
         JFrameProgram frame = new JFrameProgram();
         
@@ -19,13 +19,13 @@ public class TambahProgram {
         JTableProgram table = new JTableProgram(frame);
 
         // Membuat ActionListener
-        ActionProgram action = new ActionProgram(frame, input, button, table);
+        ActionProgram action = new ActionProgram(frame, input, button, table, nama);
 
         // Menampilkan JFrame
         frame.setVisible(true);
     }
 
     public static void main(String[] args) {
-        tampilForm();
+        tampilForm("Admin");
     }
 }

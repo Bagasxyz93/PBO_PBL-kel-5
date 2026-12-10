@@ -101,7 +101,7 @@ public class JframeSiin {
             }
 
             String sql =
-                "SELECT u.nama, u.nisn, " +
+                "SELECT u.id, u.nama, u.nisn, " +
                 "u.role::text AS role, u.status_akun, " +
                 "(REPLACE(u.password, '$2y$', '$2a$') = " +
                 "crypt(?, REPLACE(u.password, '$2y$', '$2a$'))) " +
@@ -148,6 +148,7 @@ public class JframeSiin {
                             return;
                         }
 
+                        int pesertaId = rs.getInt("id");
                         String nama = rs.getString("nama");
                         String nisn = rs.getString("nisn");
                         String role = rs.getString("role");
@@ -175,7 +176,7 @@ public class JframeSiin {
 
                             case "peserta":
                                 JframeSiswa.tampilForm(
-                                    nisn, nama, program
+                                    pesertaId, nisn, nama, program
                                 );
                                 break;
 

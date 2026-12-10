@@ -1,4 +1,4 @@
-// mengatur tabel daily report laporan
+
 package FormTambahDailyReport;
 
 import javax.swing.JFrame;
@@ -7,11 +7,14 @@ import javax.swing.JScrollPane;
 import javax.swing.table.DefaultTableModel;
 
 public class JTableDailyReport {
+
     public DefaultTableModel model;
     public JTable tabel;
 
     public JTableDailyReport(JFrame frame) {
+
         String[] kolom = {
+            "ID",
             "Tanggal",
             "Materi",
             "Kegiatan Utama",
@@ -20,13 +23,18 @@ public class JTableDailyReport {
         };
 
         model = new DefaultTableModel(kolom, 0) {
-            @Override 
+            @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
             }
         };
 
         tabel = new JTable(model);
+
+        // Menyembunyikan kolom ID
+        tabel.getColumnModel().getColumn(0).setMinWidth(0);
+        tabel.getColumnModel().getColumn(0).setMaxWidth(0);
+        tabel.getColumnModel().getColumn(0).setWidth(0);
 
         JScrollPane scrollPane = new JScrollPane(tabel);
         scrollPane.setBounds(35, 420, 895, 350);
