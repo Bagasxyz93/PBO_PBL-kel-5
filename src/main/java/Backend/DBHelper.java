@@ -14,7 +14,7 @@ public class DBHelper {
             "jdbc:postgresql://localhost:5432/pbl_kelompok5";
 
     private static final String USER = "postgres";
-    private static final String PASS = "Nera12345!";
+    private static final String PASS = "akutampan3140";
 
     // Membuka koneksi ke database
     public static Connection getConnection() throws SQLException {
