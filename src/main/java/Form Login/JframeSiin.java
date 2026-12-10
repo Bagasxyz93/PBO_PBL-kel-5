@@ -10,7 +10,15 @@ import javax.swing.JPanel;
 import java.awt.Color;
 import java.awt.Font;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import Backend.DBHelper;
+
 public class JframeSiin {
+
     public static void main(String[] args) {
 
         JFrame frame = new JFrame();
@@ -74,31 +82,11 @@ public class JframeSiin {
         btnReset.setBounds(220, 170, 90, 30);
         panel.add(btnReset);
 
-        // Data akun siswa
-        String[] username = {
-            "admin", "siswa", "guru", "rifky"
-        };
-
-        String[] password = {
-            "admin123", "siswa123", "guru123", "12345"
-        };
-
-        // Data identitas siswa
-        String[] nis = {
-            "10000", "10001", "10002", "12345"
-        };
-
-        String[] nama = {
-            "Administrator", "Siswa", "Guru", "Rifky"
-        };
-
-        String[] kelas = {
-            "-", "X-1", "-", "TI-1D"
-        };
-
+        // Proses Login
         btnLogin.addActionListener(e -> {
 
             String user = txtUsername.getText().trim();
+
             String pass = new String(
                 txtPassword.getPassword()
             );
@@ -111,40 +99,119 @@ public class JframeSiin {
                 return;
             }
 
-            boolean berhasil = false;
+            String sql =
+                "SELECT u.nama, u.nisn, " +
+                "u.role::text AS role, u.status_akun, " +
+                "(REPLACE(u.password, '$2y$', '$2a$') = " +
+                "crypt(?, REPLACE(u.password, '$2y$', '$2a$'))) " +
+                "AS password_cocok, " +
+                "v.nama_program " +
+                "FROM users u " +
+                "LEFT JOIN view_data_peserta v " +
+                "ON u.username = v.username " +
+                "WHERE u.username = ?";
 
-            for (int i = 0; i < username.length; i++) {
+            try (
+                Connection c = DBHelper.getConnection();
+                PreparedStatement ps = c.prepareStatement(sql)
+            ) {
 
-                if (user.equals(username[i]) &&
-                    pass.equals(password[i])) {
+                ps.setString(1, pass);
+                ps.setString(2, user);
 
-                    berhasil = true;
+                try (ResultSet rs = ps.executeQuery()) {
 
-                    JOptionPane.showMessageDialog(
-                        frame,
-                        "Login Berhasil! Selamat Datang " + user
-                    );
+                    if (rs.next()) {
 
-                    frame.dispose();
+                        boolean passwordCocok =
+                            rs.getBoolean("password_cocok");
 
-                    tampilHalamanUtama(
-                        user, nis[i], nama[i], kelas[i]
-                    );
+                        String status =
+                            rs.getString("status_akun");
 
-                    break;
+                        if (!passwordCocok) {
+                            JOptionPane.showMessageDialog(
+                                frame,
+                                "Username atau Password salah!"
+                            );
+
+                            txtPassword.setText("");
+                            return;
+                        }
+
+                        if (!"aktif".equalsIgnoreCase(status)) {
+                            JOptionPane.showMessageDialog(
+                                frame,
+                                "Akun kamu tidak aktif!"
+                            );
+                            return;
+                        }
+
+                        String nama = rs.getString("nama");
+                        String nisn = rs.getString("nisn");
+                        String role = rs.getString("role");
+                        String program = rs.getString("nama_program");
+
+                        if (role == null) {
+                            JOptionPane.showMessageDialog(
+                                frame,
+                                "Role pengguna tidak ditemukan!"
+                            );
+                            return;
+                        }
+
+                        role = role.trim().toLowerCase();
+
+                        // Tutup form login
+                        frame.dispose();
+
+                        // Arahkan ke dashboard sesuai role
+                        switch (role) {
+
+                            case "admin":
+                                JframeAdmin.tampilForm(nama);
+                                break;
+
+                            case "peserta":
+                                JframeSiswa.tampilForm(
+                                    nisn, nama, program
+                                );
+                                break;
+
+                            case "mentor":
+                                JframeMentor.tampilForm(nama);
+                                break;
+
+                            default:
+                                JOptionPane.showMessageDialog(
+                                    null,
+                                    "Role tidak dikenali: " + role
+                                );
+                                main(null);
+                                break;
+                        }
+
+                    } else {
+                        JOptionPane.showMessageDialog(
+                            frame,
+                            "Username atau Password salah!"
+                        );
+
+                        txtPassword.setText("");
+                    }
                 }
-            }
 
-            if (!berhasil) {
+            } catch (SQLException ex) {
                 JOptionPane.showMessageDialog(
                     frame,
-                    "Username atau Password salah!"
+                    "Kesalahan Database: " + ex.getMessage()
                 );
 
-                txtPassword.setText("");
+                ex.printStackTrace();
             }
         });
 
+        // Tombol Reset
         btnReset.addActionListener(e -> {
             txtUsername.setText("");
             txtPassword.setText("");
@@ -152,57 +219,5 @@ public class JframeSiin {
         });
 
         frame.setVisible(true);
-    }
-
-    public static void tampilHalamanUtama(
-        String user, String nis, String nama, String kelas
-    ) {
-
-        JFrame halaman = new JFrame();
-        halaman.setSize(500, 300);
-        halaman.setTitle("Halaman Utama");
-        halaman.setLocationRelativeTo(null);
-        halaman.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        halaman.setLayout(null);
-
-        JLabel judul = new JLabel("HALAMAN UTAMA");
-        judul.setBounds(150, 40, 250, 30);
-        judul.setFont(new Font("Arial", Font.BOLD, 20));
-        halaman.add(judul);
-
-        JLabel welcome = new JLabel(
-            "Selamat Datang, " + user
-        );
-        welcome.setBounds(150, 90, 250, 25);
-        halaman.add(welcome);
-
-        JButton btnIzin = new JButton("Ajukan Izin");
-        btnIzin.setBounds(110, 150, 130, 30);
-        halaman.add(btnIzin);
-
-        JButton btnLogout = new JButton("Logout");
-        btnLogout.setBounds(260, 150, 100, 30);
-        halaman.add(btnLogout);
-
-        btnIzin.addActionListener(e -> {
-
-            if (kelas.equals("-")) {
-                JOptionPane.showMessageDialog(
-                    halaman,
-                    "Akun ini tidak memiliki data siswa!"
-                );
-                return;
-            }
-
-            halaman.dispose();
-            JframeIzin.tampilForm(nis, nama, kelas);
-        });
-
-        btnLogout.addActionListener(e -> {
-            halaman.dispose();
-            main(null);
-        });
-
-        halaman.setVisible(true);
     }
 }
