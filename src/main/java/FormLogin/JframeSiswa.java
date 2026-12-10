@@ -1,3 +1,5 @@
+package FormLogin;
+
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JButton;
@@ -45,7 +47,7 @@ public class JframeSiswa {
         sidebar.add(menu);
 
         String[] daftarMenu = {
-            "Dashboard", "Menu 1", "Menu 2", "Menu 3"
+            "Dashboard", "Daily Report", "Pengajuan Izin", "Menu 3"
         };
 
         int posisiY = 165;

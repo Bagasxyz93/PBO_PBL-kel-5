@@ -1,3 +1,4 @@
+package FormLogin;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -6,11 +7,11 @@ import javax.swing.JPanel;
 import java.awt.Color;
 import java.awt.Font;
 
-public class JframeMentor {
+public class JframeAdmin {
 
     public static void tampilForm(String nama) {
 
-        JFrame frame = new JFrame("Dashboard Mentor");
+        JFrame frame = new JFrame("Dashboard Admin");
         frame.setSize(850, 550);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
@@ -39,14 +40,14 @@ public class JframeMentor {
         keterangan.setForeground(putih);
         sidebar.add(keterangan);
 
-        JLabel menu = new JLabel("MENU MENTOR");
+        JLabel menu = new JLabel("MENU ADMIN");
         menu.setBounds(30, 125, 150, 25);
         menu.setFont(new Font("Arial", Font.BOLD, 12));
         menu.setForeground(new Color(180, 190, 210));
         sidebar.add(menu);
 
         String[] daftarMenu = {
-            "Dashboard", "Menu 1", "Menu 2", "Menu 3"
+            "Dashboard", "Tambah Program", "Menu 2", "Menu 3"
         };
 
         int posisiY = 165;
@@ -71,24 +72,24 @@ public class JframeMentor {
         sidebar.add(btnLogout);
 
         // Header
-        JLabel judul = new JLabel("Dashboard Mentor");
+        JLabel judul = new JLabel("Dashboard Admin");
         judul.setBounds(245, 30, 400, 40);
         judul.setFont(new Font("Arial", Font.BOLD, 24));
         judul.setForeground(biru);
         frame.add(judul);
 
         // Sapaan
-        JLabel sambutan = new JLabel("Selamat Datang, Mentor!");
+        JLabel sambutan = new JLabel("Selamat Datang, Admin!");
         sambutan.setBounds(245, 105, 550, 35);
         sambutan.setFont(new Font("Arial", Font.BOLD, 21));
         frame.add(sambutan);
 
-        JLabel teks = new JLabel("Halo, " + nama + ". Selamat menjalankan tugas!");
+        JLabel teks = new JLabel("Halo, " + nama + ". Selamat bekerja!");
         teks.setBounds(245, 145, 500, 25);
         teks.setFont(new Font("Arial", Font.PLAIN, 14));
         frame.add(teks);
 
-        // Informasi Mentor
+        // Informasi Admin
         JPanel panelInfo = new JPanel();
         panelInfo.setBounds(245, 205, 550, 180);
         panelInfo.setBackground(new Color(240, 243, 248));
@@ -104,7 +105,7 @@ public class JframeMentor {
         labelNama.setBounds(20, 55, 500, 25);
         panelInfo.add(labelNama);
 
-        JLabel labelRole = new JLabel("Role: Mentor");
+        JLabel labelRole = new JLabel("Role: Administrator");
         labelRole.setBounds(20, 90, 500, 25);
         panelInfo.add(labelRole);
 
