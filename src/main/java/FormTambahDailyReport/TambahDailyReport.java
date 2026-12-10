@@ -2,7 +2,7 @@ package FormTambahDailyReport;
 
 public class TambahDailyReport {
 
-    public static void main(String[] args) {
+    public static void tampilForm() {
 
         JFrameDailyReport frame = new JFrameDailyReport();
 
@@ -31,4 +31,7 @@ public class TambahDailyReport {
 
     }
 
+    public static void main(String[] args) {
+        tampilForm();
+    }
 }

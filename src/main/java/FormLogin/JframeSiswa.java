@@ -1,11 +1,11 @@
 package FormLogin;
 
+import FormPengajuanIzin.JframeIzin;
+import FormTambahDailyReport.TambahDailyReport;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JButton;
 import javax.swing.JPanel;
-
-import FormPengajuanIzin.JframeIzin;
 
 import java.awt.Color;
 import java.awt.Font;
@@ -69,8 +69,18 @@ public class JframeSiswa {
                 tombol.addActionListener(e -> {
                 frame.dispose();
             JframeIzin.tampilForm(nisn, nama, program);
-        });
-    }
+                });
+            }
+            
+            // Aksi tombol menu
+            if (namaMenu.equals("Daily Report")) {
+                tombol.addActionListener(e -> {
+                    frame.dispose();
+                    TambahDailyReport.tampilForm();
+                });
+            }
+
+            sidebar.add(tombol);
             posisiY += 48;
         }
 

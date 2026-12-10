@@ -1,5 +1,6 @@
 package FormLogin;
 
+import FormTambahProgram.TambahProgram;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JButton;
@@ -61,6 +62,15 @@ public class JframeAdmin {
             tombol.setBorderPainted(false);
             sidebar.add(tombol);
 
+            // Aksi tombol menu
+            if (namaMenu.equals("Tambah Program")) {
+                tombol.addActionListener(e -> {
+                    frame.dispose();
+                    TambahProgram.tampilForm();
+                });
+            }
+
+            sidebar.add(tombol);
             posisiY += 48;
         }
 
