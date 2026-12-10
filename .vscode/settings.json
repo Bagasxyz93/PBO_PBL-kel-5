@@ -1,10 +1,6 @@
 {
     "java.debug.settings.onBuildFailureProceed": true,
-<<<<<<< HEAD
     "java.project.sourcePaths": [
         "src/main/java"
     ]
-=======
-    "java.configuration.updateBuildConfiguration": "interactive"
->>>>>>> main
 }
