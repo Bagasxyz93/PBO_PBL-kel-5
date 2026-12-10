@@ -47,7 +47,7 @@ public class ActionDailyReport {
                 return;
             }
 
-            if (hasil.length() < 300) {
+            if (hasil.length() < 30) {
                 JOptionPane.showMessageDialog(frame, "Hasil laporan minimal 30 karakter!");
                 return;
             }
