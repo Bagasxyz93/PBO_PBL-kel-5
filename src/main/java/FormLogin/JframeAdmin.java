@@ -1,5 +1,7 @@
 package FormLogin;
 
+import FormTambahPengguna.TambahMentor;
+import FormTambahPengguna.TambahSiswa;
 import FormTambahProgram.TambahProgram;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -48,19 +50,21 @@ public class JframeAdmin {
         sidebar.add(menu);
 
         String[] daftarMenu = {
-            "Dashboard", "Tambah Program", "Menu 2", "Menu 3"
+            "Dashboard",
+            "Tambah Program",
+            "Tambah Siswa",
+            "Tambah Mentor"
         };
 
-        int posisiY = 165;
+        int posisiY = 160;
 
         for (String namaMenu : daftarMenu) {
             JButton tombol = new JButton(namaMenu);
-            tombol.setBounds(20, posisiY, 170, 38);
+            tombol.setBounds(20, posisiY, 170, 34);
             tombol.setBackground(biru);
             tombol.setForeground(putih);
             tombol.setFocusPainted(false);
             tombol.setBorderPainted(false);
-            sidebar.add(tombol);
 
             // Aksi tombol menu
             if (namaMenu.equals("Tambah Program")) {
@@ -68,10 +72,20 @@ public class JframeAdmin {
                     frame.dispose();
                     TambahProgram.tampilForm();
                 });
+            } else if (namaMenu.equals("Tambah Siswa")) {
+                tombol.addActionListener(e -> {
+                    frame.dispose();
+                    TambahSiswa.main(null);
+                });
+            } else if (namaMenu.equals("Tambah Mentor")) {
+                tombol.addActionListener(e -> {
+                    frame.dispose();
+                    TambahMentor.main(null);
+                });
             }
 
             sidebar.add(tombol);
-            posisiY += 48;
+            posisiY += 42;
         }
 
         JButton btnLogout = new JButton("Logout");
