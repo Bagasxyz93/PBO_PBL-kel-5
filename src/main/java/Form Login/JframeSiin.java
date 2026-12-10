@@ -1,3 +1,4 @@
+
 import javax.swing.JFrame;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -9,7 +10,15 @@ import javax.swing.JPanel;
 import java.awt.Color;
 import java.awt.Font;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+import Backend.DBHelper;
+
 public class JframeSiin {
+
     public static void main(String[] args) {
 
         JFrame frame = new JFrame();
@@ -23,40 +32,33 @@ public class JframeSiin {
             new Color(240, 240, 240)
         );
 
-        // Panel Login
         JPanel panel = new JPanel();
         panel.setBounds(65, 35, 350, 245);
         panel.setLayout(null);
         panel.setBackground(Color.WHITE);
         frame.add(panel);
 
-        // Judul
         JLabel lblJudul = new JLabel("FORM LOGIN");
         lblJudul.setBounds(115, 15, 150, 30);
         lblJudul.setFont(new Font("Arial", Font.BOLD, 20));
         panel.add(lblJudul);
 
-        // Label Username
         JLabel lblUsername = new JLabel("Username");
         lblUsername.setBounds(30, 65, 100, 25);
         panel.add(lblUsername);
 
-        // Input Username
         JTextField txtUsername = new JTextField();
         txtUsername.setBounds(120, 65, 190, 25);
         panel.add(txtUsername);
 
-        // Label Password
         JLabel lblPassword = new JLabel("Password");
         lblPassword.setBounds(30, 105, 100, 25);
         panel.add(lblPassword);
 
-        // Input Password
         JPasswordField txtPassword = new JPasswordField();
         txtPassword.setBounds(120, 105, 190, 25);
         panel.add(txtPassword);
 
-        // Checkbox Password
         JCheckBox cbPassword = new JCheckBox(
             "Tampilkan Password"
         );
@@ -72,29 +74,19 @@ public class JframeSiin {
             }
         });
 
-        // Tombol Login
         JButton btnLogin = new JButton("Login");
         btnLogin.setBounds(120, 170, 85, 30);
         panel.add(btnLogin);
 
-        // Tombol Reset
         JButton btnReset = new JButton("Reset");
         btnReset.setBounds(220, 170, 90, 30);
         panel.add(btnReset);
-
-        // Akun Terdaftar
-        String[] username = {
-            "admin", "siswa", "guru", "rifky"
-        };
-
-        String[] password = {
-            "admin123", "siswa123", "guru123", "12345"
-        };
 
         // Proses Login
         btnLogin.addActionListener(e -> {
 
             String user = txtUsername.getText().trim();
+
             String pass = new String(
                 txtPassword.getPassword()
             );
@@ -107,76 +99,125 @@ public class JframeSiin {
                 return;
             }
 
-            boolean berhasil = false;
+            String sql =
+                "SELECT u.nama, u.nisn, " +
+                "u.role::text AS role, u.status_akun, " +
+                "(REPLACE(u.password, '$2y$', '$2a$') = " +
+                "crypt(?, REPLACE(u.password, '$2y$', '$2a$'))) " +
+                "AS password_cocok, " +
+                "v.nama_program " +
+                "FROM users u " +
+                "LEFT JOIN view_data_peserta v " +
+                "ON u.username = v.username " +
+                "WHERE u.username = ?";
 
-            for (int i = 0; i < username.length; i++) {
-                if (user.equals(username[i]) &&
-                    pass.equals(password[i])) {
-                    berhasil = true;
-                    break;
+            try (
+                Connection c = DBHelper.getConnection();
+                PreparedStatement ps = c.prepareStatement(sql)
+            ) {
+
+                ps.setString(1, pass);
+                ps.setString(2, user);
+
+                try (ResultSet rs = ps.executeQuery()) {
+
+                    if (rs.next()) {
+
+                        boolean passwordCocok =
+                            rs.getBoolean("password_cocok");
+
+                        String status =
+                            rs.getString("status_akun");
+
+                        if (!passwordCocok) {
+                            JOptionPane.showMessageDialog(
+                                frame,
+                                "Username atau Password salah!"
+                            );
+
+                            txtPassword.setText("");
+                            return;
+                        }
+
+                        if (!"aktif".equalsIgnoreCase(status)) {
+                            JOptionPane.showMessageDialog(
+                                frame,
+                                "Akun kamu tidak aktif!"
+                            );
+                            return;
+                        }
+
+                        String nama = rs.getString("nama");
+                        String nisn = rs.getString("nisn");
+                        String role = rs.getString("role");
+                        String program = rs.getString("nama_program");
+
+                        if (role == null) {
+                            JOptionPane.showMessageDialog(
+                                frame,
+                                "Role pengguna tidak ditemukan!"
+                            );
+                            return;
+                        }
+
+                        role = role.trim().toLowerCase();
+
+                        // Tutup form login
+                        frame.dispose();
+
+                        // Arahkan ke dashboard sesuai role
+                        switch (role) {
+
+                            case "admin":
+                                JframeAdmin.tampilForm(nama);
+                                break;
+
+                            case "peserta":
+                                JframeSiswa.tampilForm(
+                                    nisn, nama, program
+                                );
+                                break;
+
+                            case "mentor":
+                                JframeMentor.tampilForm(nama);
+                                break;
+
+                            default:
+                                JOptionPane.showMessageDialog(
+                                    null,
+                                    "Role tidak dikenali: " + role
+                                );
+                                main(null);
+                                break;
+                        }
+
+                    } else {
+                        JOptionPane.showMessageDialog(
+                            frame,
+                            "Username atau Password salah!"
+                        );
+
+                        txtPassword.setText("");
+                    }
                 }
-            }
 
-            if (berhasil) {
-
+            } catch (SQLException ex) {
                 JOptionPane.showMessageDialog(
                     frame,
-                    "Login Berhasil! Selamat Datang " + user
+                    "Kesalahan Database: " + ex.getMessage()
                 );
 
-                frame.dispose();
-                tampilHalamanUtama(user);
-
-            } else {
-
-                JOptionPane.showMessageDialog(
-                    frame,
-                    "Username atau Password salah!"
-                );
-
-                txtPassword.setText("");
+                ex.printStackTrace();
             }
         });
 
-        // Proses Reset
+        // Tombol Reset
         btnReset.addActionListener(e -> {
             txtUsername.setText("");
             txtPassword.setText("");
             txtUsername.requestFocus();
         });
+
         frame.setVisible(true);
-    }
-
-    // Halaman Utama
-    public static void tampilHalamanUtama(String user) {
-
-        JFrame halaman = new JFrame();
-        halaman.setSize(500, 300);
-        halaman.setTitle("Halaman Utama");
-        halaman.setLocationRelativeTo(null);
-        halaman.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        halaman.setLayout(null);
-
-        JLabel judul = new JLabel("HALAMAN UTAMA");
-        judul.setBounds(150, 40, 250, 30);
-        judul.setFont(new Font("Arial", Font.BOLD, 20));
-        halaman.add(judul);
-
-        JLabel welcome = new JLabel(
-            "Selamat Datang, " + user
-        );
-        welcome.setBounds(150, 100, 250, 25);
-        halaman.add(welcome);
-
-        JButton btnLogout = new JButton("Logout");
-        btnLogout.setBounds(180, 160, 100, 30);
-        halaman.add(btnLogout);
-
-        btnLogout.addActionListener(e -> {
-            halaman.dispose();
-            main(null);
-        });
-
-        halaman.setVisible(true);
     }
 }
