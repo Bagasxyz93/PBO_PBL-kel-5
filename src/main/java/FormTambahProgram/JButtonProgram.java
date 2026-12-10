@@ -1,5 +1,5 @@
 // Membuat tombol Create, Update, Delete, Edit, View
-package src.main.java.FormTambahProgram;
+package FormTambahProgram;
 
 import javax.swing.JButton;
 

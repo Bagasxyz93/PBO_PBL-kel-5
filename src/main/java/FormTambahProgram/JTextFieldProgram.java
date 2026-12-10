@@ -1,5 +1,5 @@
 // Membuat input Nama dan Deskripsi
-package src.main.java.FormTambahProgram;
+package FormTambahProgram;
 
 import javax.swing.JTextField;
 

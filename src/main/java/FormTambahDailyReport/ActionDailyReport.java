@@ -1,5 +1,5 @@
 // fungsi tombol CRUD, upload, dan reset
-package src.main.java.FormTambahDailyReport;
+package FormTambahDailyReport;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;

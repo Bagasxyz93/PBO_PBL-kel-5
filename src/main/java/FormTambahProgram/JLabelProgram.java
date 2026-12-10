@@ -1,5 +1,5 @@
 // Membuat label Nama Program dan Deskripsi
-package src.main.java.FormTambahProgram;
+package FormTambahProgram;
 
 import javax.swing.JLabel;
 

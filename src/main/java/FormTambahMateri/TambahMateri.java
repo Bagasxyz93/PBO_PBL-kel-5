@@ -1,4 +1,4 @@
-package src.main.java.FormTambahMateri;
+package FormTambahMateri;
 
 import javax.swing.JButton;
 import javax.swing.JFrame;

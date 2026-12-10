@@ -1,5 +1,5 @@
 // Mengatur fungsi CRUD menggunakan ActionListener
-package src.main.java.FormTambahProgram;
+package FormTambahProgram;
 
 import javax.swing.JOptionPane;
 

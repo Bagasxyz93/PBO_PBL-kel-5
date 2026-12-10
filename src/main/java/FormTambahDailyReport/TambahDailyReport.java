@@ -1,4 +1,4 @@
-package src.main.java.FormTambahDailyReport;
+package FormTambahDailyReport;
 
 public class TambahDailyReport {
 

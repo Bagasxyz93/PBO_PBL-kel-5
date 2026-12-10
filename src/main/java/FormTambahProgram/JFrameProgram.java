@@ -1,5 +1,5 @@
 // Mengatur ukuran, judul, dan jendela
-package src.main.java.FormTambahProgram;
+package FormTambahProgram;
 
 import javax.swing.JFrame;
 

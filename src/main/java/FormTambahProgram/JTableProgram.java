@@ -1,5 +1,5 @@
 // Membuat tabel dan kolom
-package src.main.java.FormTambahProgram;
+package FormTambahProgram;
 
 import javax.swing.JTable;
 import javax.swing.JScrollPane;

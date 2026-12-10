@@ -1,5 +1,5 @@
 // input hasil laporan
-package src.main.java.FormTambahDailyReport;
+package FormTambahDailyReport;
 
 import javax.swing.JFrame;
 import javax.swing.JTextArea;

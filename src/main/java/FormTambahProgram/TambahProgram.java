@@ -1,5 +1,5 @@
 //untuk menjalankan aplikasi (main)
-package src.main.java.FormTambahProgram;
+package FormTambahProgram;
 
 public class TambahProgram {
     public static void main(String[] args) {

@@ -1,5 +1,5 @@
 // mengatur semua label
-package src.main.java.FormTambahDailyReport;
+package FormTambahDailyReport;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;

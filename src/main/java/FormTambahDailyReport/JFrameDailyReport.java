@@ -1,5 +1,5 @@
 // mengatur frame
-package src.main.java.FormTambahDailyReport;
+package FormTambahDailyReport;
 
 import javax.swing.JFrame;
 
