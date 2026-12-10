@@ -11,10 +11,10 @@ public class DBHelper {
 
     // Konfigurasi database PostgreSQL
     private static final String URL =
-            "jdbc:postgresql://localhost:5432/pbo_5";
+            "jdbc:postgresql://localhost:5432/pbl_kelompok5";
 
     private static final String USER = "postgres";
-    private static final String PASS = "akutampan";
+    private static final String PASS = "bagas0903";
 
     // Membuka koneksi ke database
     public static Connection getConnection() throws SQLException {
