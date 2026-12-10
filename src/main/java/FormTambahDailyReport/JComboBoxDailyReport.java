@@ -13,7 +13,7 @@ public class JComboBoxDailyReport {
 
         cmbMateri = new JComboBox<>();
 
-        cmbMateri.addItem(null);
+        cmbMateri.addItem(new Materi(0, "--- Pilih Materi ---"));
 
         for (Materi materi : Materi.getAll()) {
             cmbMateri.addItem(materi);

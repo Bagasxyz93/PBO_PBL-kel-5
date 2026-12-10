@@ -12,8 +12,8 @@ public class JTextFieldProgram { // untuk menerima input dari pengguna
         txtNamaProgram = new JTextField();
         txtDeskripsi = new JTextField();
 
-        txtNamaProgram.setBounds(165, 45, 480, 28); // x, y, z, h
-        txtDeskripsi.setBounds(165, 85, 480, 28);   // jarak komponen dari sisi kiri, jarak komponen dari sisi atas, lebar komponen, tinggi komponen
+        txtNamaProgram.setBounds(165, 65, 480, 28); // x, y, z, h
+        txtDeskripsi.setBounds(165, 105, 480, 28);   // jarak komponen dari sisi kiri, jarak komponen dari sisi atas, lebar komponen, tinggi komponen
 
         frame.add(txtNamaProgram);
         frame.add(txtDeskripsi);

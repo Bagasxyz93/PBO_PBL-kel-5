@@ -70,7 +70,7 @@ public class JframeAdmin {
             if (namaMenu.equals("Tambah Program")) {
                 tombol.addActionListener(e -> {
                     frame.dispose();
-                    TambahProgram.tampilForm();
+                    TambahProgram.tampilForm(nama);
                 });
             } else if (namaMenu.equals("Tambah Siswa")) {
                 tombol.addActionListener(e -> {

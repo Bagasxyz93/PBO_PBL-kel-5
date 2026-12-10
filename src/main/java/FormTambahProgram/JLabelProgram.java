@@ -12,8 +12,8 @@ public class JLabelProgram{ // menampilkan tulisan
         lblNamaProgram = new JLabel("Nama Program");
         lblDeskripsi = new JLabel("Deskripsi Program");
 
-        lblNamaProgram.setBounds(35, 45, 120, 25);
-        lblDeskripsi.setBounds(35, 85, 120, 25);
+        lblNamaProgram.setBounds(35, 65, 120, 25);
+        lblDeskripsi.setBounds(35, 105, 120, 25);
 
         frame.add(lblNamaProgram);
         frame.add(lblDeskripsi);

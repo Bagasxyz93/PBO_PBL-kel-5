@@ -11,7 +11,7 @@ public class JTableProgram {
 
     public JTableProgram(JFrameProgram frame) {
         //Jtable
-        String[] kolom = {"Nama Program", "Deskripsi Program"};
+        String[] kolom = {"ID", "Nama Program", "Deskripsi Program"};
 
         model = new DefaultTableModel(kolom, 0) { // Membuat tabel kosong dengan dua kolom
             @Override 
@@ -21,6 +21,11 @@ public class JTableProgram {
         };
 
         tabel = new JTable(model);
+
+        // Menyembunyikan kolom ID
+        tabel.getColumnModel().getColumn(0).setMinWidth(0);
+        tabel.getColumnModel().getColumn(0).setMaxWidth(0);
+        tabel.getColumnModel().getColumn(0).setWidth(0);
 
         JScrollPane scrollPane = new JScrollPane(tabel); // fitur scroll
         scrollPane.setBounds(35, 220, 460, 150);

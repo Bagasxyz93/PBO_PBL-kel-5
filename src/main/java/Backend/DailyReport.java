@@ -18,6 +18,7 @@ public class DailyReport {
     private String linkBukti;
     private String status;
     private String catatanMentor;
+    private String namaMateri;
 
     // Constructor
     public DailyReport() {
@@ -39,6 +40,14 @@ public class DailyReport {
         this.linkBukti = linkBukti;
         this.status = status;
         this.catatanMentor = catatanMentor;
+    }
+
+    public String getNamaMateri() {
+        return namaMateri;
+    }
+
+    public void setNamaMateri(String namaMateri) {
+        this.namaMateri = namaMateri;
     }
 
     // Getter dan Setter
@@ -155,6 +164,51 @@ public class DailyReport {
             e.printStackTrace();
         }
 
+        return list;
+    }
+
+    // Mengambil laporan berdasarkan peserta yang login
+    public static ArrayList<DailyReport> getByPeserta(int pesertaId) {
+    
+        ArrayList<DailyReport> list = new ArrayList<>();
+    
+        String sql = "SELECT d.*, m.judul AS nama_materi "
+                + "FROM daily_report d "
+                + "JOIN materi m ON d.materi_id = m.id "
+                + "WHERE d.peserta_id = ? "
+                + "ORDER BY d.tanggal DESC, d.id DESC";
+    
+        try (java.sql.Connection conn = DBHelper.getConnection();
+             java.sql.PreparedStatement ps = conn.prepareStatement(sql)) {
+            
+            ps.setInt(1, pesertaId);
+            
+            try (ResultSet rs = ps.executeQuery()) {
+            
+                while (rs.next()) {
+                
+                    DailyReport dr = new DailyReport();
+                
+                    dr.setId(rs.getInt("id"));
+                    dr.setPesertaId(rs.getInt("peserta_id"));
+                    dr.setMateriId(rs.getInt("materi_id"));
+                    dr.setTanggal(rs.getDate("tanggal"));
+                    dr.setJudul(rs.getString("judul"));
+                    dr.setIsiLaporan(rs.getString("isi_laporan"));
+                    dr.setBuktiFile(rs.getString("bukti_file"));
+                    dr.setLinkBukti(rs.getString("link_bukti"));
+                    dr.setStatus(rs.getString("status"));
+                    dr.setCatatanMentor(rs.getString("catatan_mentor"));
+                    dr.setNamaMateri(rs.getString("nama_materi"));
+                
+                    list.add(dr);
+                }
+            }
+        
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    
         return list;
     }
 
