@@ -2,7 +2,7 @@
 package FormTambahProgram;
 
 public class TambahProgram {
-    public static void main(String[] args) {
+    public static void tampilForm() {
         // Membuat JFrame
         JFrameProgram frame = new JFrameProgram();
         
@@ -23,5 +23,9 @@ public class TambahProgram {
 
         // Menampilkan JFrame
         frame.setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        tampilForm();
     }
 }

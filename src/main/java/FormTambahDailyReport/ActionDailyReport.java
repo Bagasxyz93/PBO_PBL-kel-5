@@ -1,54 +1,78 @@
-// fungsi tombol CRUD, upload, dan reset
+
 package FormTambahDailyReport;
 
 import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
+import java.text.SimpleDateFormat;
+import java.text.ParseException;
+import java.util.Date;
 
 public class ActionDailyReport {
+
     private String fileBukti = "";
     private int selectedRow = -1;
 
-    // Method mengambil tanggal dari JComboBox
+    private SimpleDateFormat formatTanggal =
+            new SimpleDateFormat("dd-MM-yyyy");
+
+    // Mengambil tanggal dari kalender
     private String ambilTanggal(JTextFieldDailyReport input) {
 
-        String tanggal = input.cmbTanggal.getSelectedItem().toString();
-        String bulan = input.cmbBulan.getSelectedItem().toString();
-        String tahun = input.cmbTahun.getSelectedItem().toString();
+        Date tanggal = input.dateChooser.getDate();
 
-        if (tanggal.equals("Tanggal")
-                || bulan.equals("Bulan")
-                || tahun.equals("Tahun")) {
+        if (tanggal == null) {
             return "";
         }
 
-        return tanggal + " " + bulan + " " + tahun;
+        return formatTanggal.format(tanggal);
     }
 
-    public ActionDailyReport (JFrameDailyReport frame, JTextFieldDailyReport input, JComboBoxDailyReport combo, JTextAreaDailyReport area, JButtonDailyReport button, JTableDailyReport table) {
+    public ActionDailyReport(
+            JFrameDailyReport frame,
+            JTextFieldDailyReport input,
+            JComboBoxDailyReport combo,
+            JTextAreaDailyReport area,
+            JButtonDailyReport button,
+            JTableDailyReport table) {
+
         // Upload file
         button.btnUpload.addActionListener(e -> {
+
             JFileChooser chooser = new JFileChooser();
+
             int hasil = chooser.showOpenDialog(frame);
+
             if (hasil == JFileChooser.APPROVE_OPTION) {
+
                 fileBukti = chooser.getSelectedFile().getAbsolutePath();
                 input.txtBukti.setText(fileBukti);
+
             }
         });
 
         // Create
         button.btnCreate.addActionListener(e -> {
+
             String tanggal = ambilTanggal(input);
             String materi = combo.cmbMateri.getSelectedItem().toString();
             String kegiatan = input.txtKegiatan.getText().trim();
             String hasil = area.txtHasil.getText().trim();
 
-            if (tanggal.isEmpty() || materi.equals("--- Pilih Materi ---") || kegiatan.isEmpty() || hasil.isEmpty() || fileBukti.isEmpty() || fileBukti.isEmpty()) {
+            if (tanggal.isEmpty()
+                    || materi.equals("--- Pilih Materi ---")
+                    || kegiatan.isEmpty()
+                    || hasil.isEmpty()
+                    || fileBukti.isEmpty()) {
+
                 JOptionPane.showMessageDialog(frame, "Semua data harus diisi!");
                 return;
             }
 
             if (hasil.length() < 30) {
-                JOptionPane.showMessageDialog(frame, "Hasil laporan minimal 30 karakter!");
+
+                JOptionPane.showMessageDialog(
+                    frame, "Hasil laporan minimal 30 karakter!"
+                );
                 return;
             }
 
@@ -56,28 +80,52 @@ public class ActionDailyReport {
                 tanggal, materi, kegiatan, hasil, fileBukti
             });
 
-            JOptionPane.showMessageDialog(frame, "DailyReport berhasil ditambahkan!");
+            JOptionPane.showMessageDialog(
+                frame, "Daily Report berhasil ditambahkan!"
+            );
+
             resetForm(input, combo, area, button, table);
         });
 
         // Edit
         button.btnEdit.addActionListener(e -> {
+
             int row = table.tabel.getSelectedRow();
+
             if (row == -1) {
-                JOptionPane.showMessageDialog(frame, "Pilih laporan yang ingin diedit!");
+                JOptionPane.showMessageDialog(
+                    frame, "Pilih laporan yang ingin diedit!"
+                );
                 return;
             }
 
             selectedRow = row;
 
-            String[] tanggal = table.model.getValueAt(row, 0).toString().split(" ");
-            input.cmbTanggal.setSelectedItem(tanggal[0]);
-            input.cmbBulan.setSelectedItem(tanggal[1]);
-            input.cmbTahun.setSelectedItem(tanggal[2]);
+            try {
+                Date tanggal = formatTanggal.parse(
+                    table.model.getValueAt(row, 0).toString()
+                );
 
-            combo.cmbMateri.setSelectedItem(table.model.getValueAt(row, 1).toString());
-            input.txtKegiatan.setText(table.model.getValueAt(row, 2).toString());
-            area.txtHasil.setText(table.model.getValueAt(row, 3).toString());
+                input.dateChooser.setDate(tanggal);
+
+            } catch (ParseException ex) {
+                JOptionPane.showMessageDialog(
+                    frame, "Format tanggal tidak valid!"
+                );
+                return;
+            }
+
+            combo.cmbMateri.setSelectedItem(
+                table.model.getValueAt(row, 1).toString()
+            );
+
+            input.txtKegiatan.setText(
+                table.model.getValueAt(row, 2).toString()
+            );
+
+            area.txtHasil.setText(
+                table.model.getValueAt(row, 3).toString()
+            );
 
             fileBukti = table.model.getValueAt(row, 4).toString();
             input.txtBukti.setText(fileBukti);
@@ -96,21 +144,23 @@ public class ActionDailyReport {
             String hasil = area.txtHasil.getText().trim();
 
             if (tanggal.isEmpty()
-                    || materi.equals("-- Pilih materi --")
+                    || materi.equals("--- Pilih Materi ---")
                     || kegiatan.isEmpty()
                     || hasil.isEmpty()
                     || fileBukti.isEmpty()) {
 
-                JOptionPane.showMessageDialog(frame, "Semua data harus diisi!");
+                JOptionPane.showMessageDialog(
+                    frame, "Semua data harus diisi!"
+                );
                 return;
-
             }
 
             if (hasil.length() < 30) {
 
-                JOptionPane.showMessageDialog(frame, "Hasil laporan minimal 30 karakter!");
+                JOptionPane.showMessageDialog(
+                    frame, "Hasil laporan minimal 30 karakter!"
+                );
                 return;
-
             }
 
             if (selectedRow != -1) {
@@ -121,12 +171,12 @@ public class ActionDailyReport {
                 table.model.setValueAt(hasil, selectedRow, 3);
                 table.model.setValueAt(fileBukti, selectedRow, 4);
 
-                JOptionPane.showMessageDialog(frame, "Daily Report berhasil diupdate!");
+                JOptionPane.showMessageDialog(
+                    frame, "Daily Report berhasil diupdate!"
+                );
 
                 resetForm(input, combo, area, button, table);
-
             }
-
         });
 
         // Delete
@@ -146,23 +196,21 @@ public class ActionDailyReport {
                     table.model.removeRow(selectedRow);
 
                     resetForm(input, combo, area, button, table);
-
                 }
-
             }
-
         });
 
-         // View
+        // View
         button.btnView.addActionListener(e -> {
 
             int row = table.tabel.getSelectedRow();
 
             if (row == -1) {
 
-                JOptionPane.showMessageDialog(frame, "Pilih laporan terlebih dahulu!");
+                JOptionPane.showMessageDialog(
+                    frame, "Pilih laporan terlebih dahulu!"
+                );
                 return;
-
             }
 
             String detail =
@@ -178,7 +226,6 @@ public class ActionDailyReport {
                 "Detail Daily Report",
                 JOptionPane.INFORMATION_MESSAGE
             );
-
         });
 
         // Reset
@@ -197,10 +244,10 @@ public class ActionDailyReport {
             JButtonDailyReport button,
             JTableDailyReport table) {
 
-        input.cmbTanggal.setSelectedIndex(0);
-        input.cmbBulan.setSelectedIndex(0);
-        input.cmbTahun.setSelectedIndex(0);
+        input.dateChooser.setDate(null);
+
         combo.cmbMateri.setSelectedIndex(0);
+
         input.txtKegiatan.setText("");
         area.txtHasil.setText("");
         input.txtBukti.setText("");
