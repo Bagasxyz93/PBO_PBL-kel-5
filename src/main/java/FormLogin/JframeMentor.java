@@ -1,5 +1,6 @@
 package FormLogin;
 
+import FormTambahMateri.TambahMateri;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JButton;
@@ -47,7 +48,7 @@ public class JframeMentor {
         sidebar.add(menu);
 
         String[] daftarMenu = {
-            "Dashboard", "Menu 1", "Menu 2", "Menu 3"
+            "Dashboard", "Tambah Materi"
         };
 
         int posisiY = 165;
@@ -59,8 +60,16 @@ public class JframeMentor {
             tombol.setForeground(putih);
             tombol.setFocusPainted(false);
             tombol.setBorderPainted(false);
-            sidebar.add(tombol);
 
+            // Aksi tombol menu (meniru pola JframeAdmin)
+            if (namaMenu.equals("Tambah Materi")) {
+                tombol.addActionListener(e -> {
+                    frame.dispose();
+                    TambahMateri.tampilForm(nama);
+                });
+            }
+
+            sidebar.add(tombol);
             posisiY += 48;
         }
 

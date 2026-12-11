@@ -1,4 +1,3 @@
-
 package Backend;
 
 import java.sql.Connection;
@@ -26,80 +25,47 @@ public class Materi {
     }
 
     // Getter dan Setter
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
 
-    public int getId() {
-        return id;
-    }
+    public int getMentorId() { return mentorId; }
+    public void setMentorId(int mentorId) { this.mentorId = mentorId; }
 
-    public void setId(int id) {
-        this.id = id;
-    }
+    public int getProgramId() { return programId; }
+    public void setProgramId(int programId) { this.programId = programId; }
 
-    public int getMentorId() {
-        return mentorId;
-    }
+    public String getJudul() { return judul; }
+    public void setJudul(String judul) { this.judul = judul; }
 
-    public void setMentorId(int mentorId) {
-        this.mentorId = mentorId;
-    }
+    public String getKontenMateri() { return kontenMateri; }
+    public void setKontenMateri(String kontenMateri) { this.kontenMateri = kontenMateri; }
 
-    public int getProgramId() {
-        return programId;
-    }
+    public String getFileMateri() { return fileMateri; }
+    public void setFileMateri(String fileMateri) { this.fileMateri = fileMateri; }
 
-    public void setProgramId(int programId) {
-        this.programId = programId;
-    }
+    public java.sql.Date getTanggalPublikasi() { return tanggalPublikasi; }
+    public void setTanggalPublikasi(java.sql.Date tanggalPublikasi) { this.tanggalPublikasi = tanggalPublikasi; }
 
-    public String getJudul() {
-        return judul;
-    }
-
-    public void setJudul(String judul) {
-        this.judul = judul;
-    }
-
-    public String getKontenMateri() {
-        return kontenMateri;
-    }
-
-    public void setKontenMateri(String kontenMateri) {
-        this.kontenMateri = kontenMateri;
-    }
-
-    public String getFileMateri() {
-        return fileMateri;
-    }
-
-    public void setFileMateri(String fileMateri) {
-        this.fileMateri = fileMateri;
-    }
-
-    public java.sql.Date getTanggalPublikasi() {
-        return tanggalPublikasi;
-    }
-
-    public void setTanggalPublikasi(java.sql.Date tanggalPublikasi) {
-        this.tanggalPublikasi = tanggalPublikasi;
-    }
-
-    // Mengambil semua data materi
-
+    // Mengambil semua data materi secara lengkap
     public static ArrayList<Materi> getAll() {
-
         ArrayList<Materi> daftar = new ArrayList<>();
-
-        String sql = "SELECT id, judul FROM materi ORDER BY id";
+        String sql = "SELECT id, mentor_id, program_id, judul, konten_materi, file_materi, tanggal_publikasi "
+                   + "FROM materi ORDER BY id";
 
         try (Connection conn = DBHelper.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                daftar.add(new Materi(
-                    rs.getInt("id"),
-                    rs.getString("judul")
-                ));
+                Materi m = new Materi();
+                m.setId(rs.getInt("id"));
+                m.setMentorId(rs.getInt("mentor_id"));
+                m.setProgramId(rs.getInt("program_id"));
+                m.setJudul(rs.getString("judul"));
+                m.setKontenMateri(rs.getString("konten_materi"));
+                m.setFileMateri(rs.getString("file_materi"));
+                m.setTanggalPublikasi(rs.getDate("tanggal_publikasi"));
+                daftar.add(m);
             }
 
         } catch (SQLException e) {
@@ -110,9 +76,7 @@ public class Materi {
     }
 
     // Menambahkan materi
-
     public boolean save() {
-
         String sql = "INSERT INTO materi "
                 + "(mentor_id, program_id, judul, konten_materi, "
                 + "file_materi, tanggal_publikasi) "
@@ -132,9 +96,7 @@ public class Materi {
     }
 
     // Mengubah materi
-
     public boolean update() {
-
         String sql = "UPDATE materi SET "
                 + "program_id = ?, judul = ?, konten_materi = ?, "
                 + "file_materi = ?, tanggal_publikasi = ? "
@@ -147,11 +109,8 @@ public class Materi {
     }
 
     // Menghapus materi
-
     public boolean delete() {
-
         String sql = "DELETE FROM materi WHERE id = ?";
-
         return DBHelper.executeQuery(sql, id);
     }
 
